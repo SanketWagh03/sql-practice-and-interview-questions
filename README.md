@@ -13,7 +13,7 @@ As a Data Analyst with 3+ years of professional experience, I use SQL for data e
 The objective of this repository is to document my SQL learning journey and demonstrate my understanding of SQL concepts from basic to advanced levels.
 
 ## Tools & Technologies
-
+ 
 - MySQL
 - MySQL Workbench
 - SQL
