@@ -20,6 +20,8 @@ For practical SQL exercises, I am using the **Northwind Database**, which contai
 
 - **Primary Dataset:** [Download Northwind CSV Dataset – GitHub](https://github.com/alessiodevoto/northwind)
 - **Alternative Dataset:** [Northwind CSV Tables – GitHub](https://github.com/slidescope/northwind-csv-datasets)
+
+
 **Database:** MySQL 8.0+
 
 ### Tables Included
