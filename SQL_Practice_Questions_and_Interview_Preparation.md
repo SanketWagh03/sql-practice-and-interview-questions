@@ -20,7 +20,6 @@ For practical SQL exercises, I am using the **Northwind Database**, which contai
 
 - **Primary Dataset:** [Download Northwind CSV Dataset – Kaggle](https://www.kaggle.com/datasets/cleveranjosqlik/csv-northwind-database)
 - **Alternative Dataset:** [Northwind Traders – Maven Analytics](https://mavenanalytics.io/data-playground/northwind-traders)
-
 **Database:** MySQL 8.0+
 
 ### Tables Included
