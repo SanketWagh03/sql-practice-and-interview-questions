@@ -1,56 +1,48 @@
-SQL Practice & Interview Preparation -- HR Analytics 🚀
-MySQL | SQL Queries | HR Analytics | Workforce Planning | Employee Attrition | Interview Preparation
-Welcome to my HR Analytics SQL Practice & Interview Preparation
-repository!
+# 📚 SQL Practice & Interview Preparation – HR Analytics 🎓
 
-This repository contains practical SQL questions, solutions, database
-exercises, real-world HR business scenarios, workforce analytics,
-employee performance, compensation analysis, attendance tracking,
-recruitment metrics, and interview challenges from beginner to advanced
-levels.
+**MySQL | SQL Queries | HR Analytics | Workforce Planning | Employee Attrition | Interview Preparation**
 
-As a Data Analyst with 3+ years of experience, I use SQL for data
-extraction, transformation, analysis, reporting, data validation, and
-generating meaningful business insights.
+Welcome to my HR Analytics SQL Practice & Interview Preparation repository!
 
-The objective is to practise SQL using a relational Human Resources
-database and prepare for Data Analyst, HR Analyst, SQL Developer, Power
-BI Developer, Business Intelligence, MIS Analyst, Reporting Analyst, and
-Analytics Consultant interviews.
-📥 1. Download Dataset
-For HR analytics practice, this repository uses the IBM HR Analytics
-Employee Attrition & Performance dataset as the reference dataset.
-Dataset Download Links
-- Primary Dataset: IBM HR Analytics Employee Attrition &
-  Performance --
-  Kaggle
-- Alternative Reference: IBM HR Analytics Dataset -- Kaggle
-  Search
-- Additional Reference: IBM HR Analytics -- Kaggle
-  Datasets
-Dataset: IBM HR Analytics Employee Attrition & Performance
-Database: MySQL 8.0+
-Dataset Type: Employee-level HR analytics dataset
-Industry: Human Resources / Workforce Analytics
-The public IBM HR dataset is a flat employee-level CSV. The relational
-tables used in this repository are a practice schema designed to
-demonstrate joins and HR analytics. Do not assume that every practice
-table or field is present in the original CSV. The DDL and sample
-records below create a small, reproducible relational practice
-database.
+This repository contains practical SQL questions, solutions, database exercises, real-world HR business scenarios, workforce analytics, employee performance, compensation analysis, attendance tracking, recruitment metrics, and interview challenges from beginner to advanced levels.
 
-Tables Included
-  Table Name            Description
-  departments           Department master data
-job_roles             Job role and grade information
-employees             Employee master records
-salary_history        Employee compensation history
-performance_reviews   Employee performance review records
-attendance            Daily employee attendance
-training_records      Employee training participation
-recruitment           Job requisition and hiring pipeline
-attrition             Employee exit records
-Database Relationships
+As a Data Analyst with 3+ years of experience, I use SQL for data extraction, transformation, analysis, reporting, data validation, and generating meaningful business insights.
+
+The objective is to practise SQL using a relational Human Resources database and prepare for Data Analyst, HR Analyst, SQL Developer, Power BI Developer, Business Intelligence, MIS Analyst, Reporting Analyst, and Analytics Consultant interviews.
+
+## 📥 1. Download Dataset
+
+For HR analytics practice, this repository uses the IBM HR Analytics Employee Attrition & Performance dataset as the reference dataset.
+
+**Dataset Download Links**
+
+- Primary Dataset: IBM HR Analytics Employee Attrition & Performance – Kaggle
+- Alternative Reference: IBM HR Analytics Dataset – Kaggle Search
+- Additional Reference: IBM HR Analytics – Kaggle Datasets
+
+**Dataset:** IBM HR Analytics Employee Attrition & Performance
+**Database:** MySQL 8.0+
+**Dataset Type:** Employee-level HR analytics dataset
+**Industry:** Human Resources / Workforce Analytics
+
+The public IBM HR dataset is a flat employee-level CSV. The relational tables used in this repository are a practice schema designed to demonstrate joins and HR analytics. Do not assume that every practice table or field is present in the original CSV. The DDL and sample records below create a small, reproducible relational practice database.
+
+### 🗂️ Tables Included
+
+| Table Name | Description |
+|---|---|
+| departments | Department master data |
+| job_roles | Job role and grade information |
+| employees | Employee master records |
+| salary_history | Employee compensation history |
+| performance_reviews | Employee performance review records |
+| attendance | Daily employee attendance |
+| training_records | Employee training participation |
+| recruitment | Job requisition and hiring pipeline |
+| attrition | Employee exit records |
+
+### 🧩 Database Relationships
+
 - Departments → Employees
 - Job Roles → Employees
 - Employees → Salary History
@@ -59,7 +51,10 @@ Database Relationships
 - Employees → Training Records
 - Departments → Recruitment
 - Employees → Attrition
-Relationship Structure
+
+### 🧭 Relationship Structure
+
+```text
 departments ───────┐
                    ├──── employees ───── salary_history
 job_roles ─────────┘          |
@@ -69,24 +64,41 @@ job_roles ─────────┘          |
                               └────────── attrition
 
 departments ───────────────── recruitment
-⚙️ 2. Create Database and Tables in MySQL Workbench
-Step 1. Create Database
+```
+
+## 🏗️ 2. Create Database and Tables in MySQL Workbench
+
+### Step 1. Create Database
+
+```sql
 CREATE DATABASE hr_analytics;
 USE hr_analytics;
-Step 2. Create Department Table
+```
+
+### Step 2. Create Department Table
+
+```sql
 CREATE TABLE departments (
     department_id INT PRIMARY KEY,
     department_name VARCHAR(100) NOT NULL,
     location VARCHAR(100)
 );
-Step 3. Create Job Role Table
+```
+
+### Step 3. Create Job Role Table
+
+```sql
 CREATE TABLE job_roles (
     job_role_id INT PRIMARY KEY,
     job_title VARCHAR(100) NOT NULL,
     job_level VARCHAR(30),
     job_family VARCHAR(60)
 );
-Step 4. Create Employee Table
+```
+
+### Step 4. Create Employee Table
+
+```sql
 CREATE TABLE employees (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(100) NOT NULL,
@@ -104,7 +116,11 @@ CREATE TABLE employees (
     FOREIGN KEY (job_role_id) REFERENCES job_roles(job_role_id),
     FOREIGN KEY (manager_id) REFERENCES employees(employee_id)
 );
-Step 5. Create Salary History Table
+```
+
+### Step 5. Create Salary History Table
+
+```sql
 CREATE TABLE salary_history (
     salary_id INT PRIMARY KEY,
     employee_id INT NOT NULL,
@@ -113,7 +129,11 @@ CREATE TABLE salary_history (
     effective_to DATE,
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
-Step 6. Create Performance Reviews Table
+```
+
+### Step 6. Create Performance Reviews Table
+
+```sql
 CREATE TABLE performance_reviews (
     review_id INT PRIMARY KEY,
     employee_id INT NOT NULL,
@@ -123,7 +143,11 @@ CREATE TABLE performance_reviews (
     feedback VARCHAR(500),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
-Step 7. Create Attendance Table
+```
+
+### Step 7. Create Attendance Table
+
+```sql
 CREATE TABLE attendance (
     attendance_id INT PRIMARY KEY,
     employee_id INT NOT NULL,
@@ -133,7 +157,11 @@ CREATE TABLE attendance (
     overtime_hours DECIMAL(4,2),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
-Step 8. Create Training Records Table
+```
+
+### Step 8. Create Training Records Table
+
+```sql
 CREATE TABLE training_records (
     training_id INT PRIMARY KEY,
     employee_id INT NOT NULL,
@@ -143,7 +171,11 @@ CREATE TABLE training_records (
     completion_status VARCHAR(30),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
-Step 9. Create Recruitment Table
+```
+
+### Step 9. Create Recruitment Table
+
+```sql
 CREATE TABLE recruitment (
     requisition_id INT PRIMARY KEY,
     department_id INT,
@@ -156,7 +188,11 @@ CREATE TABLE recruitment (
     recruitment_source VARCHAR(60),
     FOREIGN KEY (department_id) REFERENCES departments(department_id)
 );
-Step 10. Create Attrition Table
+```
+
+### Step 10. Create Attrition Table
+
+```sql
 CREATE TABLE attrition (
     attrition_id INT PRIMARY KEY,
     employee_id INT NOT NULL,
@@ -166,7 +202,11 @@ CREATE TABLE attrition (
     eligible_for_rehire VARCHAR(10),
     FOREIGN KEY (employee_id) REFERENCES employees(employee_id)
 );
-Step 11. Insert Sample Master Data
+```
+
+### Step 11. Insert Sample Master Data
+
+```sql
 INSERT INTO departments VALUES
 (10,'Human Resources','Pune'),
 (20,'Information Technology','Pune'),
@@ -184,7 +224,11 @@ INSERT INTO job_roles VALUES
 (302,'Sales Manager','L3','Sales'),
 (401,'Financial Analyst','L2','Finance'),
 (501,'Operations Analyst','L2','Operations');
-Step 12. Insert Sample Employee Data
+```
+
+### Step 12. Insert Sample Employee Data
+
+```sql
 INSERT INTO employees VALUES
 (1,'Amit Sharma','Male','1995-04-12','2020-01-15',20,201,'Full-Time','Pune',NULL,'Bachelor','Single'),
 (2,'Priya Patil','Female','1994-08-22','2019-03-10',10,102,'Full-Time','Pune',NULL,'Master','Married'),
@@ -201,7 +245,11 @@ INSERT INTO employees VALUES
 (13,'Nikhil Pawar','Male','1998-12-20','2023-09-18',50,501,'Contract','Hyderabad',9,'Bachelor','Single'),
 (14,'Isha Kapoor','Female','1995-02-11','2020-04-06',10,101,'Full-Time','Pune',2,'Bachelor','Married'),
 (15,'Dev Malhotra','Male','1991-08-08','2016-06-20',20,203,'Full-Time','Pune',NULL,'Master','Married');
-Step 13. Insert Salary Data
+```
+
+### Step 13. Insert Salary Data
+
+```sql
 INSERT INTO salary_history VALUES
 (1,1,65000,'2020-01-15',NULL),
 (2,2,95000,'2019-03-10',NULL),
@@ -218,7 +266,11 @@ INSERT INTO salary_history VALUES
 (13,13,39000,'2023-09-18',NULL),
 (14,14,40000,'2020-04-06',NULL),
 (15,15,140000,'2016-06-20',NULL);
-Step 14. Insert Performance Review Data
+```
+
+### Step 14. Insert Performance Review Data
+
+```sql
 INSERT INTO performance_reviews VALUES
 (1,1,'2024-12-15',4.2,90,'Strong analytical contribution'),
 (2,2,'2024-12-15',4.7,96,'Excellent leadership'),
@@ -235,7 +287,11 @@ INSERT INTO performance_reviews VALUES
 (13,13,'2024-12-15',3.2,72,'Needs improvement'),
 (14,14,'2024-12-15',4.0,87,'Reliable HR support'),
 (15,15,'2024-12-15',4.6,95,'Excellent technical leadership');
-Step 15. Insert Attendance Data
+```
+
+### Step 15. Insert Attendance Data
+
+```sql
 INSERT INTO attendance VALUES
 (1,1,'2025-01-01','Present',8,0),
 (2,1,'2025-01-02','Present',9,1),
@@ -252,7 +308,11 @@ INSERT INTO attendance VALUES
 (13,9,'2025-01-01','Present',8,0),
 (14,10,'2025-01-01','Present',9,1),
 (15,11,'2025-01-01','Absent',0,0);
-Step 16. Insert Training Data
+```
+
+### Step 16. Insert Training Data
+
+```sql
 INSERT INTO training_records VALUES
 (1,1,'Advanced SQL','2024-06-10',12,'Completed'),
 (2,2,'Leadership Skills','2024-07-15',8,'Completed'),
@@ -266,7 +326,11 @@ INSERT INTO training_records VALUES
 (10,10,'Advanced Excel','2024-11-20',10,'Completed'),
 (11,11,'Python Programming','2024-12-05',14,'In Progress'),
 (12,12,'Customer Relationship','2024-09-12',8,'Completed');
-Step 17. Insert Recruitment Data
+```
+
+### Step 17. Insert Recruitment Data
+
+```sql
 INSERT INTO recruitment VALUES
 (1001,20,'Data Analyst','2024-10-01','Candidate A','Hired','2024-10-20','2024-11-04','LinkedIn'),
 (1002,10,'HR Executive','2024-10-05','Candidate B','Hired','2024-10-25','2024-11-11','Referral'),
@@ -274,12 +338,20 @@ INSERT INTO recruitment VALUES
 (1004,40,'Financial Analyst','2024-11-10','Candidate D','Offer','2024-12-01',NULL,'Career Page'),
 (1005,20,'Software Engineer','2024-12-01','Candidate E','Rejected',NULL,NULL,'LinkedIn'),
 (1006,50,'Operations Analyst','2024-12-10','Candidate F','Applied',NULL,NULL,'Naukri');
-Step 18. Insert Attrition Data
+```
+
+### Step 18. Insert Attrition Data
+
+```sql
 INSERT INTO attrition VALUES
 (1,3,'2025-02-15','Voluntary','Career Growth','Yes'),
 (2,8,'2025-03-20','Voluntary','Higher Studies','Yes'),
 (3,13,'2025-04-10','Involuntary','Performance','No');
-Step 19. Verify Tables and Records
+```
+
+### Step 19. Verify Tables and Records
+
+```sql
 SHOW TABLES;
 
 SELECT * FROM departments;
@@ -291,7 +363,11 @@ SELECT * FROM attendance;
 SELECT * FROM training_records;
 SELECT * FROM recruitment;
 SELECT * FROM attrition;
-Step 20. Check Dataset Size
+```
+
+### Step 20. Check Dataset Size
+
+```sql
 SELECT 'departments' AS table_name, COUNT(*) AS total_records FROM departments
 UNION ALL
 SELECT 'job_roles', COUNT(*) FROM job_roles
@@ -309,101 +385,155 @@ UNION ALL
 SELECT 'recruitment', COUNT(*) FROM recruitment
 UNION ALL
 SELECT 'attrition', COUNT(*) FROM attrition;
-Important Note: The examples below use the table and column names
-created in this repository. The sample data is intentionally small for
-learning. Add more records or import a larger HR dataset for meaningful
-statistical analysis.
-📌 3. Business Metric Definitions
-- Headcount: Number of active employees as of a defined reporting
-  date.
-- Attrition: Employees who exited during a period.
-- Attrition Rate: Exits during the period divided by average
-  headcount during the period.
-- Average Salary: Total salary divided by the number of employees
-  included.
-- Employee Tenure: Time between hire date and reporting or exit
-  date.
-- Absenteeism Rate: Absent days divided by scheduled working days.
-- Overtime Hours: Total hours worked beyond standard working
-  hours, as defined by company policy.
-- Time to Hire: Days between requisition opening and candidate
-  joining date.
-- Offer Acceptance Rate: Accepted offers divided by total offers
-  made.
-- Training Completion Rate: Completed training records divided by
-  assigned training records.
-- Performance Rating: Review score recorded for an employee.
-- Internal Headcount: Employees grouped by department, role,
-  location, or employment type.
-Important: HR metrics require consistent definitions and reporting
-periods. The sample schema does not include a complete employee status
-history or a working-day calendar. For production-grade headcount and
-attrition reporting, define snapshot dates, eligible employee
-populations, leave rules, and calendar logic first.
-📚 4. Basic SQL Queries
-Q1. Display all employee records.
+```
+
+**Important Note:** The examples below use the table and column names created in this repository. The sample data is intentionally small for learning. Add more records or import a larger HR dataset for meaningful statistical analysis.
+
+## 📐 3. Business Metric Definitions
+
+- **Headcount:** Number of active employees as of a defined reporting date.
+- **Attrition:** Employees who exited during a period.
+- **Attrition Rate:** Exits during the period divided by average headcount during the period.
+- **Average Salary:** Total salary divided by the number of employees included.
+- **Employee Tenure:** Time between hire date and reporting or exit date.
+- **Absenteeism Rate:** Absent days divided by scheduled working days.
+- **Overtime Hours:** Total hours worked beyond standard working hours, as defined by company policy.
+- **Time to Hire:** Days between requisition opening and candidate joining date.
+- **Offer Acceptance Rate:** Accepted offers divided by total offers made.
+- **Training Completion Rate:** Completed training records divided by assigned training records.
+- **Performance Rating:** Review score recorded for an employee.
+- **Internal Headcount:** Employees grouped by department, role, location, or employment type.
+
+**Important:** HR metrics require consistent definitions and reporting periods. The sample schema does not include a complete employee status history or a working-day calendar. For production-grade headcount and attrition reporting, define snapshot dates, eligible employee populations, leave rules, and calendar logic first.
+
+## 📘 4. Basic SQL Queries
+
+### Q1. Display all employee records.
+
+```sql
 SELECT * FROM employees;
-Q2. Display employee name, gender and hire date.
+```
+
+### Q2. Display employee name, gender and hire date.
+
+```sql
 SELECT employee_name, gender, hire_date
 FROM employees;
-Q3. Find employees working in Pune.
+```
+
+### Q3. Find employees working in Pune.
+
+```sql
 SELECT *
 FROM employees
 WHERE work_location = 'Pune';
-Q4. Find employees hired after 2022.
+```
+
+### Q4. Find employees hired after 2022.
+
+```sql
 SELECT *
 FROM employees
 WHERE hire_date >= '2023-01-01';
-Q5. Find unique employee locations.
+```
+
+### Q5. Find unique employee locations.
+
+```sql
 SELECT DISTINCT work_location
 FROM employees;
-Q6. Find employees with Full-Time employment.
+```
+
+### Q6. Find employees with Full-Time employment.
+
+```sql
 SELECT *
 FROM employees
 WHERE employment_type = 'Full-Time';
-Q7. Find employees from HR, IT and Finance departments.
+```
+
+### Q7. Find employees from HR, IT and Finance departments.
+
+```sql
 SELECT *
 FROM employees
 WHERE department_id IN (10,20,40);
-Q8. Find employee names starting with A.
+```
+
+### Q8. Find employee names starting with A.
+
+```sql
 SELECT *
 FROM employees
 WHERE employee_name LIKE 'A%';
-Q9. Find employees who do not have a manager.
+```
+
+### Q9. Find employees who do not have a manager.
+
+```sql
 SELECT *
 FROM employees
 WHERE manager_id IS NULL;
-Q10. Display the five most recently hired employees.
+```
+
+### Q10. Display the five most recently hired employees.
+
+```sql
 SELECT employee_id, employee_name, hire_date
 FROM employees
 ORDER BY hire_date DESC
 LIMIT 5;
-📊 5. SQL Aggregate Functions
-Q11. Count total employees.
+```
+
+## 🧮 5. SQL Aggregate Functions
+
+### Q11. Count total employees.
+
+```sql
 SELECT COUNT(*) AS total_employees
 FROM employees;
-Q12. Find average, maximum and minimum salary.
+```
+
+### Q12. Find average, maximum and minimum salary.
+
+```sql
 SELECT
     ROUND(AVG(salary),2) AS average_salary,
     MAX(salary) AS maximum_salary,
     MIN(salary) AS minimum_salary
 FROM salary_history
 WHERE effective_to IS NULL;
-Q13. Count employees by gender.
+```
+
+### Q13. Count employees by gender.
+
+```sql
 SELECT gender, COUNT(*) AS employee_count
 FROM employees
 GROUP BY gender;
-Q14. Count employees in each department.
+```
+
+### Q14. Count employees in each department.
+
+```sql
 SELECT department_id, COUNT(*) AS employee_count
 FROM employees
 GROUP BY department_id
 ORDER BY employee_count DESC;
-Q15. Find departments having more than two employees.
+```
+
+### Q15. Find departments having more than two employees.
+
+```sql
 SELECT department_id, COUNT(*) AS employee_count
 FROM employees
 GROUP BY department_id
 HAVING COUNT(*) > 2;
-Q16. Calculate total salary cost by department.
+```
+
+### Q16. Calculate total salary cost by department.
+
+```sql
 SELECT
     e.department_id,
     ROUND(SUM(s.salary),2) AS salary_cost
@@ -412,24 +542,45 @@ JOIN salary_history s
     ON e.employee_id = s.employee_id
 WHERE s.effective_to IS NULL
 GROUP BY e.department_id;
-Q17. Calculate total current payroll.
+```
+
+### Q17. Calculate total current payroll.
+
+```sql
 SELECT ROUND(SUM(salary),2) AS total_payroll
 FROM salary_history
 WHERE effective_to IS NULL;
-Q18. Find the average performance rating.
+```
+
+### Q18. Find the average performance rating.
+
+```sql
 SELECT ROUND(AVG(performance_rating),2) AS average_rating
 FROM performance_reviews;
-Q19. Count employees by employment type.
+```
+
+### Q19. Count employees by employment type.
+
+```sql
 SELECT employment_type, COUNT(*) AS employee_count
 FROM employees
 GROUP BY employment_type;
-Q20. Find total overtime hours by employee.
+```
+
+### Q20. Find total overtime hours by employee.
+
+```sql
 SELECT employee_id, SUM(overtime_hours) AS total_overtime
 FROM attendance
 GROUP BY employee_id
 ORDER BY total_overtime DESC;
-🔗 6. SQL Joins
-Q21. Display employees with department names.
+```
+
+## 🔗 6. SQL Joins
+
+### Q21. Display employees with department names.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -437,7 +588,11 @@ SELECT
 FROM employees e
 JOIN departments d
     ON e.department_id = d.department_id;
-Q22. Display all departments, including departments without employees.
+```
+
+### Q22. Display all departments, including departments without employees.
+
+```sql
 SELECT
     d.department_id,
     d.department_name,
@@ -445,7 +600,11 @@ SELECT
 FROM departments d
 LEFT JOIN employees e
     ON d.department_id = e.department_id;
-Q23. Display employee names and job titles.
+```
+
+### Q23. Display employee names and job titles.
+
+```sql
 SELECT
     e.employee_name,
     j.job_title,
@@ -453,7 +612,11 @@ SELECT
 FROM employees e
 JOIN job_roles j
     ON e.job_role_id = j.job_role_id;
-Q24. Display employees with their current salary.
+```
+
+### Q24. Display employees with their current salary.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -462,7 +625,11 @@ FROM employees e
 JOIN salary_history s
     ON e.employee_id = s.employee_id
 WHERE s.effective_to IS NULL;
-Q25. Display employees with performance ratings.
+```
+
+### Q25. Display employees with performance ratings.
+
+```sql
 SELECT
     e.employee_name,
     p.review_date,
@@ -470,7 +637,11 @@ SELECT
 FROM employees e
 LEFT JOIN performance_reviews p
     ON e.employee_id = p.employee_id;
-Q26. Display employee attendance details.
+```
+
+### Q26. Display employee attendance details.
+
+```sql
 SELECT
     e.employee_name,
     a.attendance_date,
@@ -479,26 +650,42 @@ SELECT
 FROM employees e
 JOIN attendance a
     ON e.employee_id = a.employee_id;
-Q27. Find employees who have never attended training.
+```
+
+### Q27. Find employees who have never attended training.
+
+```sql
 SELECT e.employee_id, e.employee_name
 FROM employees e
 LEFT JOIN training_records t
     ON e.employee_id = t.employee_id
 WHERE t.training_id IS NULL;
-Q28. Find departments without any employees.
+```
+
+### Q28. Find departments without any employees.
+
+```sql
 SELECT d.department_id, d.department_name
 FROM departments d
 LEFT JOIN employees e
     ON d.department_id = e.department_id
 WHERE e.employee_id IS NULL;
-Q29. Display employee and manager names using SELF JOIN.
+```
+
+### Q29. Display employee and manager names using SELF JOIN.
+
+```sql
 SELECT
     e.employee_name AS employee,
     m.employee_name AS manager
 FROM employees e
 LEFT JOIN employees m
     ON e.manager_id = m.employee_id;
-Q30. Display employee, department, role and current salary.
+```
+
+### Q30. Display employee, department, role and current salary.
+
+```sql
 SELECT
     e.employee_name,
     d.department_name,
@@ -512,42 +699,82 @@ JOIN job_roles j
 LEFT JOIN salary_history s
     ON e.employee_id = s.employee_id
     AND s.effective_to IS NULL;
-⚙️ 7. SQL Functions
-String Functions
-Q31. Convert employee names to uppercase.
+```
+
+## ⚙️ 7. SQL Functions
+
+### 🔤 String Functions
+
+### Q31. Convert employee names to uppercase.
+
+```sql
 SELECT employee_name, UPPER(employee_name) AS uppercase_name
 FROM employees;
-Q32. Find the length of employee names.
+```
+
+### Q32. Find the length of employee names.
+
+```sql
 SELECT employee_name, CHAR_LENGTH(employee_name) AS name_length
 FROM employees;
-Q33. Extract the first three characters of employee names.
+```
+
+### Q33. Extract the first three characters of employee names.
+
+```sql
 SELECT employee_name, LEFT(employee_name,3) AS name_prefix
 FROM employees;
-Q34. Remove extra spaces from employee names.
+```
+
+### Q34. Remove extra spaces from employee names.
+
+```sql
 SELECT employee_name, TRIM(employee_name) AS clean_name
 FROM employees;
-Date Functions
-Q35. Extract hire year and month.
+```
+
+### 📅 Date Functions
+
+### Q35. Extract hire year and month.
+
+```sql
 SELECT
     employee_name,
     YEAR(hire_date) AS hire_year,
     MONTH(hire_date) AS hire_month
 FROM employees;
-Q36. Count employees hired each year.
+```
+
+### Q36. Count employees hired each year.
+
+```sql
 SELECT YEAR(hire_date) AS hire_year, COUNT(*) AS hires
 FROM employees
 GROUP BY YEAR(hire_date)
 ORDER BY hire_year;
-Q37. Calculate employee tenure in years.
+```
+
+### Q37. Calculate employee tenure in years.
+
+```sql
 SELECT
     employee_name,
     TIMESTAMPDIFF(YEAR, hire_date, CURDATE()) AS tenure_years
 FROM employees;
-Q38. Find the day of the week on which employees joined.
+```
+
+### Q38. Find the day of the week on which employees joined.
+
+```sql
 SELECT employee_name, DAYNAME(hire_date) AS joining_day
 FROM employees;
-Conditional Functions
-Q39. Categorize employees based on salary.
+```
+
+### 🔀 Conditional Functions
+
+### Q39. Categorize employees based on salary.
+
+```sql
 SELECT
     e.employee_name,
     s.salary,
@@ -560,13 +787,22 @@ FROM employees e
 JOIN salary_history s
     ON e.employee_id = s.employee_id
 WHERE s.effective_to IS NULL;
-Q40. Replace missing manager IDs with 'No Manager'.
+```
+
+### Q40. Replace missing manager IDs with 'No Manager'.
+
+```sql
 SELECT
     employee_name,
     COALESCE(CAST(manager_id AS CHAR),'No Manager') AS manager
 FROM employees;
-🔍 8. SQL Subqueries
-Q41. Find employees earning above the current average salary.
+```
+
+## 🔍 8. SQL Subqueries
+
+### Q41. Find employees earning above the current average salary.
+
+```sql
 SELECT e.employee_id, e.employee_name, s.salary
 FROM employees e
 JOIN salary_history s
@@ -577,7 +813,11 @@ AND s.salary > (
     FROM salary_history
     WHERE effective_to IS NULL
 );
-Q42. Find the second-highest distinct current salary.
+```
+
+### Q42. Find the second-highest distinct current salary.
+
+```sql
 SELECT MAX(salary) AS second_highest_salary
 FROM salary_history
 WHERE effective_to IS NULL
@@ -586,7 +826,11 @@ AND salary < (
     FROM salary_history
     WHERE effective_to IS NULL
 );
-Q43. Find employees who have no performance review.
+```
+
+### Q43. Find employees who have no performance review.
+
+```sql
 SELECT *
 FROM employees e
 WHERE NOT EXISTS (
@@ -594,7 +838,11 @@ WHERE NOT EXISTS (
     FROM performance_reviews p
     WHERE p.employee_id = e.employee_id
 );
-Q44. Find departments that have at least one employee.
+```
+
+### Q44. Find departments that have at least one employee.
+
+```sql
 SELECT *
 FROM departments d
 WHERE EXISTS (
@@ -602,7 +850,11 @@ WHERE EXISTS (
     FROM employees e
     WHERE e.department_id = d.department_id
 );
-Q45. Find employees earning above their department's average salary.
+```
+
+### Q45. Find employees earning above their department's average salary.
+
+```sql
 SELECT
     e.employee_name,
     e.department_id,
@@ -619,7 +871,11 @@ AND s.salary > (
     WHERE e2.department_id = e.department_id
       AND s2.effective_to IS NULL
 );
-Q46. Find departments whose average salary is above the company average.
+```
+
+### Q46. Find departments whose average salary is above the company average.
+
+```sql
 SELECT
     e.department_id,
     AVG(s.salary) AS average_salary
@@ -633,8 +889,13 @@ HAVING AVG(s.salary) > (
     FROM salary_history
     WHERE effective_to IS NULL
 );
-🧠 9. Common Table Expressions (CTEs)
-Q47. Calculate current salary by department using a CTE.
+```
+
+## 🧠 9. Common Table Expressions (CTEs)
+
+### Q47. Calculate current salary by department using a CTE.
+
+```sql
 WITH department_payroll AS (
     SELECT
         e.department_id,
@@ -648,7 +909,11 @@ WITH department_payroll AS (
 SELECT *
 FROM department_payroll
 ORDER BY total_salary DESC;
-Q48. Find employees with more than one performance review.
+```
+
+### Q48. Find employees with more than one performance review.
+
+```sql
 WITH review_counts AS (
     SELECT employee_id, COUNT(*) AS total_reviews
     FROM performance_reviews
@@ -657,7 +922,11 @@ WITH review_counts AS (
 SELECT *
 FROM review_counts
 WHERE total_reviews > 1;
-Q49. Calculate department headcount and average salary using multiple CTEs.
+```
+
+### Q49. Calculate department headcount and average salary using multiple CTEs.
+
+```sql
 WITH headcount AS (
     SELECT department_id, COUNT(*) AS employee_count
     FROM employees
@@ -682,7 +951,11 @@ LEFT JOIN headcount h
     ON d.department_id = h.department_id
 LEFT JOIN payroll p
     ON d.department_id = p.department_id;
-Q50. Find the top five highest-paid employees.
+```
+
+### Q50. Find the top five highest-paid employees.
+
+```sql
 WITH current_pay AS (
     SELECT employee_id, salary
     FROM salary_history
@@ -696,7 +969,11 @@ JOIN current_pay cp
     ON e.employee_id = cp.employee_id
 ORDER BY cp.salary DESC
 LIMIT 5;
-Q51. Calculate average performance rating by department.
+```
+
+### Q51. Calculate average performance rating by department.
+
+```sql
 WITH employee_ratings AS (
     SELECT employee_id, AVG(performance_rating) AS average_rating
     FROM performance_reviews
@@ -711,7 +988,11 @@ JOIN departments d
 JOIN employee_ratings er
     ON e.employee_id = er.employee_id
 GROUP BY d.department_name;
-Q52. Find total training hours by employee.
+```
+
+### Q52. Find total training hours by employee.
+
+```sql
 WITH training_summary AS (
     SELECT
         employee_id,
@@ -725,15 +1006,24 @@ SELECT
 FROM employees e
 LEFT JOIN training_summary t
     ON e.employee_id = t.employee_id;
-📈 10. SQL Window Functions
-Q53. Assign row numbers based on salary.
+```
+
+## 🪟 10. SQL Window Functions
+
+### Q53. Assign row numbers based on salary.
+
+```sql
 SELECT
     employee_id,
     salary,
     ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
 FROM salary_history
 WHERE effective_to IS NULL;
-Q54. Demonstrate RANK and DENSE_RANK for salary.
+```
+
+### Q54. Demonstrate RANK and DENSE_RANK for salary.
+
+```sql
 SELECT
     employee_id,
     salary,
@@ -741,7 +1031,11 @@ SELECT
     DENSE_RANK() OVER (ORDER BY salary DESC) AS dense_salary_rank
 FROM salary_history
 WHERE effective_to IS NULL;
-Q55. Find the top three salaries in each department.
+```
+
+### Q55. Find the top three salaries in each department.
+
+```sql
 WITH department_salaries AS (
     SELECT
         e.employee_name,
@@ -759,7 +1053,11 @@ WITH department_salaries AS (
 SELECT *
 FROM department_salaries
 WHERE salary_rank <= 3;
-Q56. Compare each employee's current and previous salary record.
+```
+
+### Q56. Compare each employee's current and previous salary record.
+
+```sql
 SELECT
     employee_id,
     effective_from,
@@ -769,7 +1067,11 @@ SELECT
         ORDER BY effective_from
     ) AS previous_salary
 FROM salary_history;
-Q57. Find the next performance review date for each employee.
+```
+
+### Q57. Find the next performance review date for each employee.
+
+```sql
 SELECT
     employee_id,
     review_date,
@@ -778,7 +1080,11 @@ SELECT
         ORDER BY review_date
     ) AS next_review_date
 FROM performance_reviews;
-Q58. Calculate running total of monthly recruitment hires.
+```
+
+### Q58. Calculate running total of monthly recruitment hires.
+
+```sql
 WITH monthly_hires AS (
     SELECT
         DATE_FORMAT(joining_date,'%Y-%m-01') AS hire_month,
@@ -796,7 +1102,11 @@ SELECT
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_hires
 FROM monthly_hires;
-Q59. Calculate each employee's percentage contribution to payroll.
+```
+
+### Q59. Calculate each employee's percentage contribution to payroll.
+
+```sql
 SELECT
     employee_id,
     salary,
@@ -806,7 +1116,11 @@ SELECT
     ) AS payroll_percentage
 FROM salary_history
 WHERE effective_to IS NULL;
-Q60. Calculate a three-month moving average of recruitment hires.
+```
+
+### Q60. Calculate a three-month moving average of recruitment hires.
+
+```sql
 WITH monthly_hires AS (
     SELECT
         CAST(DATE_FORMAT(joining_date,'%Y-%m-01') AS DATE) AS hire_month,
@@ -824,10 +1138,15 @@ SELECT
         ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
     ),2) AS moving_average
 FROM monthly_hires;
-Note: This moving average uses the last three available monthly
-records. It does not automatically create missing calendar months.
-💼 11. Real-World HR Business Analysis
-Q61. Calculate monthly recruitment hires.
+```
+
+**Note:** This moving average uses the last three available monthly records. It does not automatically create missing calendar months.
+
+## 💼 11. Real-World HR Business Analysis
+
+### Q61. Calculate monthly recruitment hires.
+
+```sql
 SELECT
     DATE_FORMAT(joining_date,'%Y-%m') AS hire_month,
     COUNT(*) AS total_hires
@@ -836,7 +1155,11 @@ WHERE application_status = 'Hired'
   AND joining_date IS NOT NULL
 GROUP BY DATE_FORMAT(joining_date,'%Y-%m')
 ORDER BY hire_month;
-Q62. Find the top five highest-paid employees with department names.
+```
+
+### Q62. Find the top five highest-paid employees with department names.
+
+```sql
 SELECT
     e.employee_name,
     d.department_name,
@@ -849,7 +1172,11 @@ JOIN salary_history s
 WHERE s.effective_to IS NULL
 ORDER BY s.salary DESC
 LIMIT 5;
-Q63. Find departments with the highest headcount.
+```
+
+### Q63. Find departments with the highest headcount.
+
+```sql
 SELECT
     d.department_name,
     COUNT(e.employee_id) AS headcount
@@ -858,7 +1185,11 @@ LEFT JOIN employees e
     ON d.department_id = e.department_id
 GROUP BY d.department_name
 ORDER BY headcount DESC;
-Q64. Calculate department-wise average salary.
+```
+
+### Q64. Calculate department-wise average salary.
+
+```sql
 SELECT
     d.department_name,
     ROUND(AVG(s.salary),2) AS average_salary
@@ -869,7 +1200,11 @@ JOIN salary_history s
     ON e.employee_id = s.employee_id
 WHERE s.effective_to IS NULL
 GROUP BY d.department_name;
-Q65. Calculate year-over-year hiring growth.
+```
+
+### Q65. Calculate year-over-year hiring growth.
+
+```sql
 WITH yearly_hires AS (
     SELECT
         YEAR(joining_date) AS hire_year,
@@ -896,7 +1231,11 @@ SELECT
         2
     ) AS hiring_growth_pct
 FROM comparison;
-Q66. Calculate late or long-tenure exits by employee tenure.
+```
+
+### Q66. Calculate late or long-tenure exits by employee tenure.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -905,7 +1244,11 @@ SELECT
 FROM employees e
 JOIN attrition a
     ON e.employee_id = a.employee_id;
-Q67. Calculate employee exits by department.
+```
+
+### Q67. Calculate employee exits by department.
+
+```sql
 SELECT
     d.department_name,
     COUNT(a.employee_id) AS employee_exits
@@ -916,14 +1259,22 @@ JOIN departments d
     ON e.department_id = d.department_id
 GROUP BY d.department_name
 ORDER BY employee_exits DESC;
-Q68. Calculate performance rating distribution.
+```
+
+### Q68. Calculate performance rating distribution.
+
+```sql
 SELECT
     performance_rating,
     COUNT(*) AS employee_count
 FROM performance_reviews
 GROUP BY performance_rating
 ORDER BY performance_rating DESC;
-Q69. Calculate absence percentage from recorded attendance.
+```
+
+### Q69. Calculate absence percentage from recorded attendance.
+
+```sql
 SELECT
     employee_id,
     COUNT(*) AS recorded_days,
@@ -935,7 +1286,11 @@ SELECT
     ) AS absence_percentage
 FROM attendance
 GROUP BY employee_id;
-Q70. Calculate average overtime by department.
+```
+
+### Q70. Calculate average overtime by department.
+
+```sql
 SELECT
     d.department_name,
     ROUND(AVG(a.overtime_hours),2) AS average_overtime
@@ -945,8 +1300,13 @@ JOIN employees e
 JOIN departments d
     ON e.department_id = d.department_id
 GROUP BY d.department_name;
-👥 12. Employee Analytics & Retention
-Q71. Identify employees as new or experienced based on tenure.
+```
+
+## 👥 12. Employee Analytics & Retention
+
+### Q71. Identify employees as new or experienced based on tenure.
+
+```sql
 SELECT
     employee_id,
     employee_name,
@@ -956,13 +1316,21 @@ SELECT
         ELSE 'Experienced Employee'
     END AS employee_type
 FROM employees;
-Q72. Calculate employee tenure in months.
+```
+
+### Q72. Calculate employee tenure in months.
+
+```sql
 SELECT
     employee_id,
     employee_name,
     TIMESTAMPDIFF(MONTH,hire_date,CURDATE()) AS tenure_months
 FROM employees;
-Q73. Find employees who have not received a review in the last 12 months.
+```
+
+### Q73. Find employees who have not received a review in the last 12 months.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -973,7 +1341,11 @@ LEFT JOIN performance_reviews p
 GROUP BY e.employee_id,e.employee_name
 HAVING MAX(p.review_date) IS NULL
     OR MAX(p.review_date) < CURDATE() - INTERVAL 12 MONTH;
-Q74. Calculate employee total training hours.
+```
+
+### Q74. Calculate employee total training hours.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -982,14 +1354,22 @@ FROM employees e
 LEFT JOIN training_records t
     ON e.employee_id = t.employee_id
 GROUP BY e.employee_id,e.employee_name;
-Q75. Calculate attrition count and attrition share by exit type.
+```
+
+### Q75. Calculate attrition count and attrition share by exit type.
+
+```sql
 SELECT
     exit_type,
     COUNT(*) AS exits,
     ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (),2) AS exit_share_pct
 FROM attrition
 GROUP BY exit_type;
-Q76. Calculate days between consecutive performance reviews.
+```
+
+### Q76. Calculate days between consecutive performance reviews.
+
+```sql
 WITH review_dates AS (
     SELECT
         employee_id,
@@ -1006,7 +1386,11 @@ SELECT
     previous_review_date,
     DATEDIFF(review_date,previous_review_date) AS days_between_reviews
 FROM review_dates;
-Q77. Segment employees by current salary.
+```
+
+### Q77. Segment employees by current salary.
+
+```sql
 WITH salary_segments AS (
     SELECT
         e.employee_id,
@@ -1028,15 +1412,24 @@ SELECT
         ELSE 'Low Salary'
     END AS salary_band
 FROM salary_segments;
-🎯 13. Advanced HR Analytics
-Q78. Calculate employee age and tenure.
+```
+
+## 🔬 13. Advanced HR Analytics
+
+### Q78. Calculate employee age and tenure.
+
+```sql
 SELECT
     employee_id,
     employee_name,
     TIMESTAMPDIFF(YEAR,date_of_birth,CURDATE()) AS age_years,
     TIMESTAMPDIFF(YEAR,hire_date,CURDATE()) AS tenure_years
 FROM employees;
-Q79. Rank employees by performance within each department.
+```
+
+### Q79. Rank employees by performance within each department.
+
+```sql
 SELECT
     e.employee_name,
     e.department_id,
@@ -1048,7 +1441,11 @@ SELECT
 FROM employees e
 JOIN performance_reviews p
     ON e.employee_id = p.employee_id;
-Q80. Identify high performers who are below department average salary.
+```
+
+### Q80. Identify high performers who are below department average salary.
+
+```sql
 WITH employee_metrics AS (
     SELECT
         e.employee_id,
@@ -1070,14 +1467,22 @@ SELECT *
 FROM employee_metrics
 WHERE performance_rating >= 4
   AND salary < department_avg_salary;
-Q81. Calculate training completion percentage.
+```
+
+### Q81. Calculate training completion percentage.
+
+```sql
 SELECT
     completion_status,
     COUNT(*) AS training_records,
     ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (),2) AS percentage
 FROM training_records
 GROUP BY completion_status;
-Q82. Find employees with no training records.
+```
+
+### Q82. Find employees with no training records.
+
+```sql
 SELECT e.employee_id,e.employee_name
 FROM employees e
 WHERE NOT EXISTS (
@@ -1085,7 +1490,11 @@ WHERE NOT EXISTS (
     FROM training_records t
     WHERE t.employee_id = e.employee_id
 );
-Q83. Find employees with more than 10 overtime hours.
+```
+
+### Q83. Find employees with more than 10 overtime hours.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -1095,20 +1504,32 @@ JOIN attendance a
     ON e.employee_id = a.employee_id
 GROUP BY e.employee_id,e.employee_name
 HAVING SUM(a.overtime_hours) > 10;
-Q84. Calculate recruitment funnel by application status.
+```
+
+### Q84. Calculate recruitment funnel by application status.
+
+```sql
 SELECT
     application_status,
     COUNT(*) AS candidate_count
 FROM recruitment
 GROUP BY application_status
 ORDER BY candidate_count DESC;
-Q85. Calculate average time to hire in days.
+```
+
+### Q85. Calculate average time to hire in days.
+
+```sql
 SELECT
     ROUND(AVG(DATEDIFF(joining_date,opening_date)),2) AS average_time_to_hire
 FROM recruitment
 WHERE application_status = 'Hired'
   AND joining_date IS NOT NULL;
-Q86. Calculate offer-to-joining conversion using records with an offer date.
+```
+
+### Q86. Calculate offer-to-joining conversion using records with an offer date.
+
+```sql
 SELECT
     COUNT(*) AS candidates_with_offer,
     SUM(CASE WHEN joining_date IS NOT NULL THEN 1 ELSE 0 END) AS joined_candidates,
@@ -1119,7 +1540,11 @@ SELECT
     ) AS offer_to_joining_pct
 FROM recruitment
 WHERE offer_date IS NOT NULL;
-Q87. Find the most common recruitment source.
+```
+
+### Q87. Find the most common recruitment source.
+
+```sql
 SELECT
     recruitment_source,
     COUNT(*) AS candidate_count
@@ -1127,7 +1552,11 @@ FROM recruitment
 GROUP BY recruitment_source
 ORDER BY candidate_count DESC
 LIMIT 1;
-Q88. Calculate average performance rating by job role.
+```
+
+### Q88. Calculate average performance rating by job role.
+
+```sql
 SELECT
     j.job_title,
     ROUND(AVG(p.performance_rating),2) AS average_rating
@@ -1138,15 +1567,24 @@ JOIN performance_reviews p
     ON e.employee_id = p.employee_id
 GROUP BY j.job_title
 ORDER BY average_rating DESC;
-🛠️ 14. Data Quality & SQL Optimization
-Q89. Identify duplicate employee IDs.
+```
+
+## 🛠️ 14. Data Quality & SQL Optimization
+
+### Q89. Identify duplicate employee IDs.
+
+```sql
 SELECT
     employee_id,
     COUNT(*) AS duplicate_count
 FROM employees
 GROUP BY employee_id
 HAVING COUNT(*) > 1;
-Q90. Identify duplicate attendance records by employee and date.
+```
+
+### Q90. Identify duplicate attendance records by employee and date.
+
+```sql
 SELECT
     employee_id,
     attendance_date,
@@ -1154,26 +1592,42 @@ SELECT
 FROM attendance
 GROUP BY employee_id,attendance_date
 HAVING COUNT(*) > 1;
-Q91. Find NULL values in important employee columns.
+```
+
+### Q91. Find NULL values in important employee columns.
+
+```sql
 SELECT
     SUM(employee_name IS NULL) AS missing_employee_name,
     SUM(hire_date IS NULL) AS missing_hire_date,
     SUM(department_id IS NULL) AS missing_department,
     SUM(job_role_id IS NULL) AS missing_job_role
 FROM employees;
-Q92. Find invalid salary records.
+```
+
+### Q92. Find invalid salary records.
+
+```sql
 SELECT *
 FROM salary_history
 WHERE salary < 0
    OR salary IS NULL
    OR effective_from IS NULL;
-Q93. Find employees whose department ID does not exist in departments.
+```
+
+### Q93. Find employees whose department ID does not exist in departments.
+
+```sql
 SELECT e.*
 FROM employees e
 LEFT JOIN departments d
     ON e.department_id = d.department_id
 WHERE d.department_id IS NULL;
-Q94. Find employees with an exit date earlier than their hire date.
+```
+
+### Q94. Find employees with an exit date earlier than their hire date.
+
+```sql
 SELECT
     e.employee_id,
     e.employee_name,
@@ -1183,12 +1637,20 @@ FROM employees e
 JOIN attrition a
     ON e.employee_id = a.employee_id
 WHERE a.exit_date < e.hire_date;
-Q95. Analyse query execution using EXPLAIN.
+```
+
+### Q95. Analyse query execution using EXPLAIN.
+
+```sql
 EXPLAIN
 SELECT *
 FROM employees
 WHERE department_id = 20;
-Q96. Create indexes on frequently filtered columns.
+```
+
+### Q96. Create indexes on frequently filtered columns.
+
+```sql
 CREATE INDEX idx_employees_department
 ON employees(department_id);
 
@@ -1200,29 +1662,46 @@ ON attendance(employee_id,attendance_date);
 
 CREATE INDEX idx_salary_employee_effective
 ON salary_history(employee_id,effective_to);
+```
+
 Check existing indexes before creating new ones.
+
+```sql
 SHOW INDEX FROM employees;
 SHOW INDEX FROM attendance;
 SHOW INDEX FROM salary_history;
-Indexes can improve read performance but use storage and add write
-overhead. Indexes should be selected based on actual query patterns and
-execution plans.
-Q97. Analyse actual execution using EXPLAIN ANALYZE.
+```
+
+Indexes can improve read performance but use storage and add write overhead. Indexes should be selected based on actual query patterns and execution plans.
+
+### Q97. Analyse actual execution using EXPLAIN ANALYZE.
+
+```sql
 EXPLAIN ANALYZE
 SELECT
     department_id,
     COUNT(*) AS employee_count
 FROM employees
 GROUP BY department_id;
-Q98. Find employees with missing or invalid birth dates.
+```
+
+### Q98. Find employees with missing or invalid birth dates.
+
+```sql
 SELECT *
 FROM employees
 WHERE date_of_birth IS NULL
    OR date_of_birth > CURDATE()
    OR date_of_birth < '1940-01-01';
-🎯 15. SQL Interview Questions -- Most Asked
+```
+
+## 🎤 15. SQL Interview Questions – Most Asked
+
 The following questions use a separate employee interview table.
-Create Interview Practice Table
+
+### Create Interview Practice Table
+
+```sql
 CREATE TABLE employee_interview (
     employee_id INT PRIMARY KEY,
     employee_name VARCHAR(100),
@@ -1231,7 +1710,11 @@ CREATE TABLE employee_interview (
     manager_id INT,
     joining_date DATE
 );
-Insert Sample Employee Data
+```
+
+### Insert Sample Employee Data
+
+```sql
 INSERT INTO employee_interview VALUES
 (1,'Amit',101,50000,NULL,'2023-01-10'),
 (2,'Rahul',101,70000,1,'2023-02-15'),
@@ -1243,20 +1726,36 @@ INSERT INTO employee_interview VALUES
 (8,'Arjun',102,65000,3,'2023-08-10'),
 (9,'Vikas',103,90000,6,'2023-09-20'),
 (10,'Anjali',101,55000,1,'2023-10-15');
-Q99. Find the second-highest distinct salary.
+```
+
+### Q99. Find the second-highest distinct salary.
+
+```sql
 SELECT MAX(salary) AS second_highest_salary
 FROM employee_interview
 WHERE salary < (SELECT MAX(salary) FROM employee_interview);
-Q100. Find the third-highest distinct salary.
+```
+
+### Q100. Find the third-highest distinct salary.
+
+```sql
 SELECT DISTINCT salary
 FROM employee_interview
 ORDER BY salary DESC
 LIMIT 1 OFFSET 2;
-Q101. Find the highest salary in each department.
+```
+
+### Q101. Find the highest salary in each department.
+
+```sql
 SELECT department_id,MAX(salary) AS highest_salary
 FROM employee_interview
 GROUP BY department_id;
-Q102. Find employees earning above their department average.
+```
+
+### Q102. Find employees earning above their department average.
+
+```sql
 SELECT *
 FROM employee_interview e
 WHERE salary > (
@@ -1264,7 +1763,11 @@ WHERE salary > (
     FROM employee_interview e2
     WHERE e2.department_id = e.department_id
 );
-Q103. Find the top three distinct salaries in each department.
+```
+
+### Q103. Find the top three distinct salaries in each department.
+
+```sql
 WITH ranked_employees AS (
     SELECT
         employee_id,
@@ -1280,19 +1783,31 @@ WITH ranked_employees AS (
 SELECT *
 FROM ranked_employees
 WHERE salary_rank <= 3;
-Q104. Find employees and their managers using SELF JOIN.
+```
+
+### Q104. Find employees and their managers using SELF JOIN.
+
+```sql
 SELECT
     e.employee_name AS employee,
     m.employee_name AS manager
 FROM employee_interview e
 LEFT JOIN employee_interview m
     ON e.manager_id = m.employee_id;
-Q105. Find employees earning the same salary.
+```
+
+### Q105. Find employees earning the same salary.
+
+```sql
 SELECT salary,COUNT(*) AS employee_count
 FROM employee_interview
 GROUP BY salary
 HAVING COUNT(*) > 1;
-Q106. Calculate running salary total by joining date.
+```
+
+### Q106. Calculate running salary total by joining date.
+
+```sql
 SELECT
     employee_name,
     joining_date,
@@ -1302,13 +1817,22 @@ SELECT
         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
     ) AS running_salary
 FROM employee_interview;
-Q107. Find employees who joined in the last 30 days.
+```
+
+### Q107. Find employees who joined in the last 30 days.
+
+```sql
 SELECT *
 FROM employee_interview
 WHERE joining_date >= CURDATE() - INTERVAL 30 DAY
   AND joining_date <= CURDATE();
-Q108. Find the Nth-highest distinct salary.
+```
+
+### Q108. Find the Nth-highest distinct salary.
+
 Example: fourth-highest salary.
+
+```sql
 WITH salary_ranking AS (
     SELECT
         salary,
@@ -1318,7 +1842,11 @@ WITH salary_ranking AS (
 SELECT salary
 FROM salary_ranking
 WHERE salary_rank = 4;
-Q109. Calculate each employee's salary contribution within the department.
+```
+
+### Q109. Calculate each employee's salary contribution within the department.
+
+```sql
 SELECT
     employee_name,
     department_id,
@@ -1329,7 +1857,11 @@ SELECT
         2
     ) AS salary_percentage
 FROM employee_interview;
-Q110. Find the difference between employee salary and department average.
+```
+
+### Q110. Find the difference between employee salary and department average.
+
+```sql
 SELECT
     employee_name,
     department_id,
@@ -1340,10 +1872,14 @@ SELECT
         2
     ) AS salary_difference
 FROM employee_interview;
-🏆 16. Practice Challenges -- Solve Yourself
-Important: These challenges intentionally do not contain answers.
-Solve them independently using the HR Analytics database.
-Beginner Challenges
+```
+
+## 🏆 16. Practice Challenges – Solve Yourself
+
+**Important:** These challenges intentionally do not contain answers. Solve them independently using the HR Analytics database.
+
+### 🌱 Beginner Challenges
+
 - [ ] 1. Find all employees in the Sales department.
 - [ ] 2. Find employees hired after 2021.
 - [ ] 3. Display the five highest salaries.
@@ -1354,7 +1890,9 @@ Beginner Challenges
 - [ ] 8. Find employees with missing manager IDs.
 - [ ] 9. Find salary records greater than 100000.
 - [ ] 10. Find employees with performance rating above 4.
-Intermediate Challenges
+
+### 🌿 Intermediate Challenges
+
 - [ ] 11. Find employees earning more than the company average salary.
 - [ ] 12. Find the top five employees by performance rating.
 - [ ] 13. Find departments with no employees.
@@ -1365,21 +1903,19 @@ Intermediate Challenges
 - [ ] 18. Find employees who have never received a performance review.
 - [ ] 19. Find employees whose salary is above their job role average.
 - [ ] 20. Calculate absence percentage by department.
-Advanced Challenges
+
+### 🌳 Advanced Challenges
+
 - [ ] 21. Find the top two highest-paid employees in each department.
 - [ ] 22. Calculate month-over-month recruitment hires.
 - [ ] 23. Calculate year-over-year recruitment growth.
-- [ ] 24. Find employees whose performance rating improved between
-  reviews.
+- [ ] 24. Find employees whose performance rating improved between reviews.
 - [ ] 25. Calculate running total of monthly hires.
 - [ ] 26. Calculate a three-month moving average of recruitment.
-- [ ] 27. Calculate each department's percentage contribution to
-  payroll.
+- [ ] 27. Calculate each department's percentage contribution to payroll.
 - [ ] 28. Rank departments based on average performance.
-- [ ] 29. Find each employee's first and most recent performance
-  review.
-- [ ] 30. Identify high-performing employees with below-average
-  salary.
+- [ ] 29. Find each employee's first and most recent performance review.
+- [ ] 30. Identify high-performing employees with below-average salary.
 - [ ] 31. Find the month with the highest number of hires.
 - [ ] 32. Calculate employee attrition by department and year.
 - [ ] 33. Identify employees with consistently high overtime.
@@ -1388,37 +1924,41 @@ Advanced Challenges
 - [ ] 36. Calculate monthly headcount movement.
 - [ ] 37. Identify employees who completed multiple training programs.
 - [ ] 38. Find departments accounting for 80% of payroll.
-- [ ] 39. Identify recruitment sources with the highest joining
-  conversion.
+- [ ] 39. Identify recruitment sources with the highest joining conversion.
 - [ ] 40. Calculate median salary using SQL.
 - [ ] 41. Identify gaps between consecutive performance reviews.
 - [ ] 42. Find the longest consecutive monthly hiring growth period.
 - [ ] 43. Calculate overtime as a percentage of total hours.
 - [ ] 44. Identify duplicate attendance records.
 - [ ] 45. Compare salary growth with performance rating changes.
-🔥 17. Frequently Asked SQL Interview Topics
-  Topic                Important Questions
-  SELECT               SELECT vs DISTINCT
-Filtering            WHERE vs HAVING
-Aggregation          COUNT, SUM, AVG, MIN, MAX
-Joins                INNER, LEFT, RIGHT, CROSS, SELF
-Subqueries           Correlated vs non-correlated
-CTE                  CTE vs subquery
-Window Functions     ROW_NUMBER vs RANK vs DENSE_RANK
-Ranking              Nth-highest salary
-NULL                 IS NULL vs COALESCE
-Functions            CASE WHEN, IF, IFNULL
-Performance          Indexes and EXPLAIN
-Optimization         Query performance improvement
-HR Analytics         Headcount, attrition and retention
-Workforce Planning   Hiring, exits and department capacity
-Compensation         Salary bands and payroll
-Performance          Review ratings and goal achievement
-Attendance           Absenteeism and overtime
-Recruitment          Time to hire and conversion
-Data Quality         Duplicate and NULL validation
-Date Analysis        Monthly and yearly comparisons
-Additional Conceptual Interview Questions
+
+## 🔥 17. Frequently Asked SQL Interview Topics
+
+| Topic | Important Questions |
+|---|---|
+| SELECT | SELECT vs DISTINCT |
+| Filtering | WHERE vs HAVING |
+| Aggregation | COUNT, SUM, AVG, MIN, MAX |
+| Joins | INNER, LEFT, RIGHT, CROSS, SELF |
+| Subqueries | Correlated vs non-correlated |
+| CTE | CTE vs subquery |
+| Window Functions | ROW_NUMBER vs RANK vs DENSE_RANK |
+| Ranking | Nth-highest salary |
+| NULL | IS NULL vs COALESCE |
+| Functions | CASE WHEN, IF, IFNULL |
+| Performance | Indexes and EXPLAIN |
+| Optimization | Query performance improvement |
+| HR Analytics | Headcount, attrition and retention |
+| Workforce Planning | Hiring, exits and department capacity |
+| Compensation | Salary bands and payroll |
+| Performance | Review ratings and goal achievement |
+| Attendance | Absenteeism and overtime |
+| Recruitment | Time to hire and conversion |
+| Data Quality | Duplicate and NULL validation |
+| Date Analysis | Monthly and yearly comparisons |
+
+### 💡 Additional Conceptual Interview Questions
+
 1. What is the difference between DELETE, TRUNCATE and DROP?
 2. What is a Primary Key?
 3. What is a Foreign Key?
@@ -1459,7 +1999,9 @@ Additional Conceptual Interview Questions
 38. What is the difference between a temporary table and a view?
 39. How do you identify orphan records?
 40. How do you validate HR metrics before publishing a report?
-📌 18. Skills Covered
+
+## ✅ 18. Skills Covered
+
 - MySQL and SQL
 - Relational Database Management
 - Data Extraction and Transformation
@@ -1492,18 +2034,23 @@ Additional Conceptual Interview Questions
 - Indexing
 - SQL Interview Preparation
 - Business Intelligence
-📅 19. My SQL Learning & Practice Roadmap
-  Level                         Practice
-  Beginner                      Questions 1--20
-Intermediate                  Questions 21--46
-Advanced                      Questions 47--60
-HR Business Analysis          Questions 61--70
-Employee Analytics            Questions 71--77
-Advanced HR Analytics         Questions 78--88
-Data Quality & Optimization   Questions 89--98
-Interview Preparation         Questions 99--110
-Independent Practice          Challenges 1--45
-My Practice Goals
+
+## 🗺️ 19. My SQL Learning & Practice Roadmap
+
+| Level | Practice |
+|---|---|
+| Beginner | Questions 1–20 |
+| Intermediate | Questions 21–46 |
+| Advanced | Questions 47–60 |
+| HR Business Analysis | Questions 61–70 |
+| Employee Analytics | Questions 71–77 |
+| Advanced HR Analytics | Questions 78–88 |
+| Data Quality & Optimization | Questions 89–98 |
+| Interview Preparation | Questions 99–110 |
+| Independent Practice | Challenges 1–45 |
+
+### 🎯 My Practice Goals
+
 - [ ] Create the HR Analytics database and all relational tables.
 - [ ] Insert and validate sample records.
 - [ ] Complete all 110 solved SQL examples.
@@ -1517,7 +2064,9 @@ My Practice Goals
 - [ ] Understand data quality validation.
 - [ ] Improve query writing and optimization skills.
 - [ ] Apply SQL concepts to Power BI HR dashboards.
-🚀 20. Future Enhancements
+
+## 🚀 20. Future Enhancements
+
 - Power BI HR Analytics Dashboard
 - Employee Attrition Dashboard
 - Workforce Headcount Dashboard
@@ -1532,33 +2081,30 @@ My Practice Goals
 - Advanced Employee Cohort Analysis
 - Query Performance Comparison
 - HR KPI Development
-📚 Dataset Credits
-Reference Dataset: IBM HR Analytics Employee Attrition &
-Performance.
 
-The original public dataset belongs to its respective creators and
-publisher. The relational schema and sample records in this repository
-are created for educational SQL practice. Dataset availability and
-licensing are subject to the original publisher's terms.
-👨‍💻 About Me
-Sanket Wagh
+## 📚 Dataset Credits
 
-Data Analyst | Business Intelligence | Power BI | SQL | Python |
-Excel
+**Reference Dataset:** IBM HR Analytics Employee Attrition & Performance.
+
+The original public dataset belongs to its respective creators and publisher. The relational schema and sample records in this repository are created for educational SQL practice. Dataset availability and licensing are subject to the original publisher's terms.
+
+## 👨‍💻 About Me
+
+**Sanket Wagh**
+
+Data Analyst | Business Intelligence | Power BI | SQL | Python | Excel
 
 📍 Pune, Maharashtra, India
 
-I am a Data Analyst and Business Intelligence professional with 3+ years
-of experience in data analytics, SQL querying, Power BI dashboard
-development, MIS reporting, data validation, and reporting automation.
+I am a Data Analyst and Business Intelligence professional with 3+ years of experience in data analytics, SQL querying, Power BI dashboard development, MIS reporting, data validation, and reporting automation.
 
-My focus is on converting complex datasets into meaningful business
-insights and developing analytical solutions that support better
-business decisions.
-Connect With Me
+My focus is on converting complex datasets into meaningful business insights and developing analytical solutions that support better business decisions.
+
+## 🤝 Connect With Me
+
 - LinkedIn
 - GitHub
-⭐ If you find this repository useful, feel free to explore, practise,
-and use the SQL examples for your learning and interview preparation.
 
-Keep Practising. Keep Learning. Keep Improving! 🚀
+⭐ If you find this repository useful, feel free to explore, practise, and use the SQL examples for your learning and interview preparation.
+
+**Keep Practising. Keep Learning. Keep Improving!** 🚀
